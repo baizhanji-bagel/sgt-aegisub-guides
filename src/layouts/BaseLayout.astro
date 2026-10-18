@@ -12,12 +12,11 @@ interface Props {
 
 const { title, description = SITE.description, navToggle = false } = Astro.props;
 
-const pageTitle = title === SITE.title ? title : `${title} · ${SITE.shortTitle}`;
+const pageTitle = title === SITE.title ? title : `${title} | ${SITE.shortTitle}`;
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
 const links = [
   { href: '/docs/', label: '指南', match: (p: string) => p.startsWith('/docs') },
-  { href: '/docs/writing-guide/', label: '写作指南', match: (p: string) => p.startsWith('/docs/writing-guide') },
 ];
 
 const year = new Date().getFullYear();

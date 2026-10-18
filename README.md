@@ -33,7 +33,8 @@ pnpm preview    # 预览构建结果
 3. 写正文。`index.md` 表示目录本身对应的页面。
 4. 刷新浏览器检查效果。
 
-详细说明（目录结构、Frontmatter、提示框、主题变量）见站内 `/docs/writing-guide/`。
+写法说明（目录结构、Frontmatter、提示框、主题变量）整理在 `src/docs/writing-guide.md`，
+它带着 `draft: true`，不会发布到站点，只在本地当备忘用。
 
 ## 目录结构
 

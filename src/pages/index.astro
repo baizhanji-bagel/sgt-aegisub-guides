@@ -58,7 +58,7 @@ const stats = [
             <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </a>
-        <a class="button button-ghost" href="/docs/writing-guide/">写作指南</a>
+        <a class="button button-ghost" href={SITE.repo} target="_blank" rel="noreferrer">GitHub 仓库</a>
       </div>
       <div class="hero-meta">
         {stats.map((stat) => <span><span class="dot"></span>{stat.value} {stat.label}</span>)}

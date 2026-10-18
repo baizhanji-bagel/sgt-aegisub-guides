@@ -58,8 +58,8 @@
   --header-h: 60px;
   --sidebar-w: 248px;
   --toc-w: 200px;
-  --content-max: 880px;
-  --page-max: 1520px;
+  --content-max: 1600px;
+  --page-max: 1920px;
 
   --font-sans: 'Inter', 'MiSans', 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC',
     'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
@@ -198,9 +198,13 @@ a:hover {
 }
 
 .brand-mark {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   flex: none;
+  /* 单色 logo 用遮罩着色，跟着主题色走 */
+  background-color: var(--accent);
+  -webkit-mask: url('/logo.svg') center / contain no-repeat;
+  mask: url('/logo.svg') center / contain no-repeat;
 }
 
 .brand-name {
