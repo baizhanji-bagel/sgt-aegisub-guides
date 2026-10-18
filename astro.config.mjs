@@ -2,6 +2,7 @@
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 
 /**
  * 本地装到的 `yaml` 只有 CommonJS 构建（`dist/index.js` 里是 `require`），
@@ -27,6 +28,17 @@ const yamlEsm = resolveYamlEsm();
 // https://astro.build/config
 export default defineConfig({
   markdown: {
+    // Sätteri 是 Astro 7 默认的 Markdown 处理器，这里只改脚注的文案。
+    processor: satteri({
+      features: {
+        gfm: {
+          footnotes: {
+            label: '脚注',
+            backLabel: '返回正文 {reference}',
+          },
+        },
+      },
+    }),
     shikiConfig: {
       // 明暗各一套高对比配色：token 会带上 --shiki-light / --shiki-dark 两组颜色，
       // 由 global.css 按当前主题取用（见 `.prose pre .astro-code span`）。

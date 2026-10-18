@@ -86,7 +86,9 @@ const year = new Date().getFullYear();
       </nav>
     </header>
 
-    <slot />
+    <div class="site-main">
+      <slot />
+    </div>
 
     <footer class="site-footer">
       <div class="footer-inner">
@@ -165,6 +167,49 @@ const year = new Date().getFullYear();
         while (quote.firstChild) callout.append(quote.firstChild);
         quote.replaceWith(callout);
       });
+
+      // 侧边栏分组折叠：记住上次的收起状态，当前页所在分组始终展开
+      const sidebarGroups = Array.from(document.querySelectorAll<HTMLDetailsElement>('.sidebar-group'));
+      if (sidebarGroups.length > 0) {
+        const STORAGE_KEY = 'sidebar-collapsed';
+        let collapsed: string[] = [];
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) collapsed = JSON.parse(raw) as string[];
+        } catch {
+          collapsed = [];
+        }
+
+        for (const group of sidebarGroups) {
+          const name = group.dataset.group ?? '';
+          if (group.querySelector('[aria-current="page"]')) {
+            group.open = true;
+          } else if (collapsed.includes(name)) {
+            group.open = false;
+          }
+        }
+
+        // 状态恢复完再挂监听，避免程序化改动被写回
+        for (const group of sidebarGroups) {
+          group.addEventListener('toggle', () => {
+            const name = group.dataset.group ?? '';
+            let state: string[] = [];
+            try {
+              state = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]') as string[];
+            } catch {
+              state = [];
+            }
+            const next = new Set(state);
+            if (group.open) next.delete(name);
+            else next.add(name);
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
+            } catch {
+              /* 忽略隐私模式下的写入失败 */
+            }
+          });
+        }
+      }
 
       // 代码块复制按钮
       document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {

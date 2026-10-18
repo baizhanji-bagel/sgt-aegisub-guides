@@ -12,8 +12,8 @@ const { groups, current } = Astro.props;
 <aside class="sidebar" aria-label="文档目录">
   {
     groups.map((group) => (
-      <div class="sidebar-group">
-        <p class="sidebar-group-title">{group.name}</p>
+      <details class="sidebar-group" data-group={group.name} open>
+        <summary class="sidebar-group-title">{group.name}</summary>
         <ul class="sidebar-list">
           {group.items.map((item) => (
             <li>
@@ -28,7 +28,7 @@ const { groups, current } = Astro.props;
             </li>
           ))}
         </ul>
-      </div>
+      </details>
     ))
   }
 </aside>

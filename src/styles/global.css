@@ -121,6 +121,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -321,16 +323,55 @@ a:hover {
 }
 
 .sidebar-group + .sidebar-group {
-  margin-top: 26px;
+  margin-top: 14px;
 }
 
+/* 分组标题既是标题，也是折叠开关 */
 .sidebar-group-title {
-  margin: 0 0 8px 12px;
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 6px 10px 6px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.sidebar-group-title::-webkit-details-marker {
+  display: none;
+}
+
+.sidebar-group-title:hover {
+  background: var(--bg-subtle);
+  color: var(--accent-700);
+}
+
+[data-theme='dark'] .sidebar-group-title:hover {
+  color: var(--accent-300);
+}
+
+/* 折叠箭头：收起指右，展开指下 */
+.sidebar-group-title::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  opacity: 0.45;
+  transform: rotate(-45deg);
+  transition: transform 0.18s var(--ease);
+}
+
+.sidebar-group[open] > .sidebar-group-title::after {
+  transform: rotate(45deg);
 }
 
 .sidebar-list {
@@ -693,6 +734,64 @@ a:hover {
   white-space: nowrap;
 }
 
+/* ---------------- 脚注 ---------------- */
+
+.prose .footnotes {
+  margin-top: 52px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+/* satteri 输出的标题带 sr-only 类，但站点没有这个工具类，这里把它当小标题用 */
+.prose .footnotes h2 {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.prose .footnotes ol {
+  counter-reset: none;
+  list-style: decimal;
+  margin: 0;
+  padding-left: 1.5em;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.prose .footnotes ol > li {
+  padding-left: 0;
+  margin-top: 6px;
+}
+
+.prose .footnotes ol > li::before {
+  content: none;
+}
+
+.prose .footnotes p {
+  margin: 0;
+}
+
+/* 正文里的角标与回跳箭头 */
+.prose [data-footnote-ref] {
+  font-size: 0.72em;
+  color: var(--accent);
+  text-decoration: none;
+  padding-left: 1px;
+}
+
+.prose [data-footnote-backref] {
+  margin-left: 4px;
+  font-size: 0.9em;
+  color: var(--accent);
+  text-decoration: none;
+}
+
 /* ---------------- 提示块 ---------------- */
 
 .callout {
@@ -898,6 +997,21 @@ a:hover {
 }
 
 /* ---------------- 页脚 ---------------- */
+
+/* 正文撑满剩余高度，页脚始终贴底；内容短时空白留在正文下方而不是页脚下方 */
+.site-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * 列向 flex 里，子元素一旦带 `margin: 0 auto` 就会退化成「按内容宽度收缩」，
+ * 正文短的时候整块布局会跟着变窄。这里显式撑满，宽度只由 max-width 决定。
+ */
+.site-main > * {
+  width: 100%;
+}
 
 .site-footer {
   border-top: 1px solid var(--border);
@@ -1204,7 +1318,7 @@ a:hover {
 .center-page {
   display: grid;
   place-items: center;
-  min-height: calc(100vh - var(--header-h) - 120px);
+  flex: 1;
   padding: 40px 20px;
   text-align: center;
 }

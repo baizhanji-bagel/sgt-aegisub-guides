@@ -4,52 +4,19 @@ import { SITE, getSortedDocs, entryHref } from '../site';
 
 const docs = await getSortedDocs();
 const chapters = docs.filter((doc) => doc.id !== 'index');
-
-const features = [
-  {
-    title: '章节骨架已就位',
-    text: '导言、基础、规范、标签四组共九个页面，正文全部留空，直接往里写。',
-    icon: 'M4 5h16M4 12h10M4 19h13',
-  },
-  {
-    title: '明暗双主题',
-    text: '浅色与深色各一套配色，主色 #00A381，右上角一键切换。',
-    icon: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z',
-  },
-  {
-    title: '纯 Markdown 写作',
-    text: '正文放在 src/docs，存盘即刷新；侧边栏与目录自动生成，不用登记导航。',
-    icon: 'M5 4h9l5 5v11H5zM14 4v5h5',
-  },
-  {
-    title: '开箱即用的版式',
-    text: '提示框、右侧目录、上下篇翻页、代码复制都已经接好，写内容就行。',
-    icon: 'M12 3l2.5 5.6 6 .7-4.4 4.2 1.2 6-5.3-3-5.3 3 1.2-6L3.5 9.3l6-.7z',
-  },
-];
-
-const stats = [
-  { value: String(chapters.length), label: '个章节占位' },
-  { value: '2', label: '套明暗主题' },
-  { value: '#00A381', label: '主色' },
-];
 ---
 
 <BaseLayout title={SITE.title} description={SITE.description}>
   <section class="hero">
     <div class="hero-inner">
       <p class="eyebrow">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 12h16M4 7h16M4 17h9" stroke-linecap="round" />
-        </svg>
         {SITE.author} · 时轴培训材料
       </p>
       <h1>
-        做字幕组的<span class="accent">时间轴</span><br />从这一页开始
+        从零开始的 <span class="accent">Aegisub</span> 教程
       </h1>
       <p class="hero-lede">
         {SITE.tagline}
-        站点框架已经搭好：导航、目录、翻页、明暗主题都能用，章节占位齐了，正文留给你写。
       </p>
       <div class="hero-actions">
         <a class="button button-primary" href="/docs/">
@@ -58,52 +25,7 @@ const stats = [
             <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </a>
-        <a class="button button-ghost" href={SITE.repo} target="_blank" rel="noreferrer">GitHub 仓库</a>
       </div>
-      <div class="hero-meta">
-        {stats.map((stat) => <span><span class="dot"></span>{stat.value} {stat.label}</span>)}
-        <span><span class="dot"></span>纯静态、可离线</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2>这套框架里有什么</h2>
-      <p>四件事不用你再操心。</p>
-    </div>
-    <div class="card-grid">
-      {
-        features.map((feature) => (
-          <div class="card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d={feature.icon} stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-            <h3>{feature.title}</h3>
-            <p>{feature.text}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="section" style="padding-top: 0;">
-    <div class="section-head">
-      <h2>章节目录</h2>
-      <a href="/docs/">查看全部 →</a>
-    </div>
-    <div class="chapter-list">
-      {
-        chapters.slice(0, 7).map((chapter, index) => (
-          <a class="chapter" href={entryHref(chapter.id)}>
-            <span class="chapter-index">{String(index + 1).padStart(2, '0')}</span>
-            <span class="chapter-title">{chapter.data.title}</span>
-            <span class="chapter-desc">{chapter.data.group}</span>
-          </a>
-        ))
-      }
     </div>
   </section>
 </BaseLayout>
