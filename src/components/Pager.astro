@@ -1,0 +1,33 @@
+---
+import type { NavLink } from '../site';
+
+interface Props {
+  prev?: NavLink;
+  next?: NavLink;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav class="pager" aria-label="翻页">
+      {prev ? (
+        <a class="pager-link" href={prev.href}>
+          <span class="pager-label">← 上一篇</span>
+          <span class="pager-title">{prev.title}</span>
+        </a>
+      ) : (
+        <span class="pager-placeholder" aria-hidden="true" />
+      )}
+      {next ? (
+        <a class="pager-link pager-next" href={next.href}>
+          <span class="pager-label">下一篇 →</span>
+          <span class="pager-title">{next.title}</span>
+        </a>
+      ) : (
+        <span class="pager-placeholder" aria-hidden="true" />
+      )}
+    </nav>
+  )
+}

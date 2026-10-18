@@ -1,0 +1,34 @@
+---
+import type { NavGroup } from '../site';
+
+interface Props {
+  groups: NavGroup[];
+  current: string;
+}
+
+const { groups, current } = Astro.props;
+---
+
+<aside class="sidebar" aria-label="文档目录">
+  {
+    groups.map((group) => (
+      <div class="sidebar-group">
+        <p class="sidebar-group-title">{group.name}</p>
+        <ul class="sidebar-list">
+          {group.items.map((item) => (
+            <li>
+              <a
+                class="sidebar-link"
+                href={item.href}
+                aria-current={item.href === current ? 'page' : undefined}
+                title={item.description}
+              >
+                {item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</aside>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import OnThisPage from '../components/OnThisPage.astro';
+import Pager from '../components/Pager.astro';
+import { getNav, getFlatNav, getNeighbours } from '../site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** 侧边栏分组名，显示在标题上方 */
+  group: string;
+  /** 文章内标题，渲染成右侧目录 */
+  headings?: { depth: number; slug: string; text: string }[];
+  /** 当前页面路径，用于高亮侧边栏和计算翻页 */
+  current: string;
+  showToc?: boolean;
+}
+
+const { title, description, group, headings = [], current, showToc = true } = Astro.props;
+
+const groups = await getNav();
+const links = await getFlatNav();
+const { prev, next } = getNeighbours(links, current);
+---
+
+<BaseLayout title={title} description={description} navToggle>
+  <div class="docs-shell">
+    <Sidebar groups={groups} current={current} />
+    <main class="doc-main">
+      <article class="prose">
+        <header class="doc-header">
+          <p class="doc-kicker">{group}</p>
+          <h1 class="doc-title">{title}</h1>
+          {description && <p class="doc-lede">{description}</p>}
+        </header>
+        <slot />
+      </article>
+      <Pager prev={prev} next={next} />
+    </main>
+    {showToc && <OnThisPage headings={headings} />}
+  </div>
+</BaseLayout>

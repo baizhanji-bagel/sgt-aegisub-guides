@@ -1,0 +1,230 @@
+---
+import '../styles/global.css';
+import Brand from '../components/Brand.astro';
+import { SITE } from '../site';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** 是否在顶栏显示移动端的「目录」按钮 */
+  navToggle?: boolean;
+}
+
+const { title, description = SITE.description, navToggle = false } = Astro.props;
+
+const pageTitle = title === SITE.title ? title : `${title} · ${SITE.shortTitle}`;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const links = [
+  { href: '/docs/', label: '指南', match: (p: string) => p.startsWith('/docs') },
+  { href: '/docs/writing-guide/', label: '写作指南', match: (p: string) => p.startsWith('/docs/writing-guide') },
+];
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={SITE.accent} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <Brand />
+      <nav class="header-nav" aria-label="站点导航">
+        {
+          navToggle && (
+            <button
+              class="icon-button nav-toggle"
+              type="button"
+              data-nav-toggle
+              aria-label="打开目录"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+              </svg>
+            </button>
+          )
+        }
+        {
+          links.map((link) => (
+            <a href={link.href} aria-current={link.match(path) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          ))
+        }
+        <a href={SITE.repo} target="_blank" rel="noreferrer">GitHub</a>
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4" stroke-linecap="round" />
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>{year} {SITE.author} · {SITE.title}</span>
+        <span>
+          <a href={SITE.repo} target="_blank" rel="noreferrer">GitHub</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://aegisub.org/docs/" target="_blank" rel="noreferrer">Aegisub 官方文档</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      // 深色 / 浅色切换
+      const root = document.documentElement;
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch {
+            /* 忽略隐私模式下的写入失败 */
+          }
+        });
+      });
+
+      // 移动端目录抽屉
+      const navToggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+      if (navToggle) {
+        navToggle.addEventListener('click', () => {
+          const open = document.body.classList.toggle('nav-open');
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            document.body.classList.remove('nav-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.body.addEventListener('click', (event) => {
+          const target = event.target as HTMLElement | null;
+          if (document.body.classList.contains('nav-open') && target?.closest('.sidebar a')) {
+            document.body.classList.remove('nav-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // `> [!TIP]` 提示框
+      const ALERT_LABELS: Record<string, string> = {
+        NOTE: '说明',
+        TIP: '提示',
+        IMPORTANT: '重要',
+        WARNING: '注意',
+        CAUTION: '警告',
+      };
+      document.querySelectorAll<HTMLElement>('.prose blockquote').forEach((quote) => {
+        const first = quote.firstElementChild;
+        if (!first || first.tagName !== 'P') return;
+        const match = /^\[!(\w+)\]/.exec((first.textContent ?? '').trimStart());
+        if (!match) return;
+        const type = match[1].toUpperCase();
+        const label = ALERT_LABELS[type];
+        if (!label) return;
+
+        first.textContent = (first.textContent ?? '').replace(/^\[!\w+\]\s*/, '');
+        if (!first.textContent.trim()) first.remove();
+
+        const callout = document.createElement('div');
+        callout.className = `callout callout-${type.toLowerCase()}`;
+        const title = document.createElement('p');
+        title.className = 'callout-title';
+        title.textContent = label;
+        callout.append(title);
+        while (quote.firstChild) callout.append(quote.firstChild);
+        quote.replaceWith(callout);
+      });
+
+      // 代码块复制按钮
+      document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+        if (pre.dataset.noCopy !== undefined) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'code-copy';
+        button.textContent = '复制';
+        button.addEventListener('click', async () => {
+          const text = pre.querySelector('code')?.innerText ?? pre.innerText;
+          try {
+            await navigator.clipboard.writeText(text);
+            button.textContent = '已复制';
+          } catch {
+            button.textContent = '复制失败';
+          }
+          window.setTimeout(() => {
+            button.textContent = '复制';
+          }, 1500);
+        });
+        pre.appendChild(button);
+      });
+
+      // 标题悬停时显示锚点
+      document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]').forEach((heading) => {
+        const anchor = document.createElement('a');
+        anchor.className = 'anchor';
+        anchor.href = `#${heading.id}`;
+        anchor.textContent = '#';
+        anchor.setAttribute('aria-label', '跳转到本节');
+        heading.prepend(anchor);
+      });
+
+      // 右侧目录跟随滚动高亮
+      const tocLinks = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]'),
+      );
+      if (tocLinks.length > 0) {
+        const byId = new Map<string, HTMLAnchorElement>();
+        for (const link of tocLinks) {
+          const id = decodeURIComponent(link.hash.slice(1));
+          byId.set(id, link);
+        }
+        const headings = Array.from(
+          document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]'),
+        ).filter((heading) => byId.has(heading.id));
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              for (const link of tocLinks) link.classList.remove('is-active');
+              byId.get(entry.target.id)?.classList.add('is-active');
+            }
+          },
+          { rootMargin: '-70px 0px -72% 0px', threshold: 0 },
+        );
+        for (const heading of headings) observer.observe(heading);
+      }
+    </script>
+  </body>
+</html>
