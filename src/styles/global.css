@@ -738,6 +738,20 @@ a:hover {
   white-space: nowrap;
 }
 
+/* ---------------- 注音（{汉字|reading} → <ruby>） ---------------- */
+
+.prose ruby {
+  ruby-align: center;
+}
+
+.prose rt {
+  font-size: 0.75em;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
 /* ---------------- 脚注 ---------------- */
 
 .prose .footnotes {

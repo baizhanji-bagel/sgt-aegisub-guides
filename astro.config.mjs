@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { ass, srt } from './src/syntaxes.mjs';
+import { ruby } from './src/ruby.mjs';
 
 /**
  * 本地装到的 `yaml` 只有 CommonJS 构建（`dist/index.js` 里是 `require`），
@@ -39,6 +40,8 @@ export default defineConfig({
           },
         },
       },
+      // {汉字|reading} → <ruby>，见 src/ruby.mjs
+      hastPlugins: [ruby],
     }),
     shikiConfig: {
       // 明暗各一套高对比配色：token 会带上 --shiki-light / --shiki-dark 两组颜色，
