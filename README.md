@@ -13,4 +13,4 @@ pnpm preview    # 预览构建结果
 
 ## 写作
 
-详见[写作指南](scr/docs/wrting-guide.md)。
+详见[写作指南](src/docs/writing-guide.md)。
