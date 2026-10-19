@@ -11,7 +11,7 @@ export const SITE = {
   description: '面向字幕组时轴的 Aegisub 与 ASS 字幕教程。',
   tagline: '看完就能过字幕组的时轴测试',
   author: '绿茶字幕组',
-  repo: 'https://github.com/baizhanji-bagel',
+  repo: 'https://github.com/baizhanji-bagel/sgt-aegisub-guides',
   accent: '#00A381',
 } as const;
 

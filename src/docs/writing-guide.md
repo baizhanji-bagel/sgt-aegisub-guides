@@ -6,7 +6,7 @@ order: 3
 draft: true
 ---
 
-这一页写给维护这个站点的人。教程正文全部是 Markdown，加一页就是「新建 `.md`、写 Frontmatter、写正文」三步。
+教程正文全部是 Markdown，加一页就是「新建 `.md`、写 Frontmatter、写正文」三步。
 
 ## 目录结构
 
