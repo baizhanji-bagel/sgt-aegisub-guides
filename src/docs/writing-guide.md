@@ -1,6 +1,6 @@
 ---
 title: 写作指南
-description: 这个站怎么加一页：目录结构、Frontmatter 字段、Markdown 写法和主题配置。
+description: 关于如何开始写作
 group: 开始
 order: 3
 draft: true
@@ -15,11 +15,10 @@ sgt-aegisub-guides/
 ├─ src/
 │  ├─ content.config.ts      # 文档集合的字段定义，loader 指向 src/docs
 │  ├─ docs/                  # ★ 教程正文
-│  │  ├─ index.md            #   /docs/
-│  │  ├─ introduction.md     #   /docs/introduction/
-│  │  └─ ass-tags/
-│  │     ├─ index.md         #   /docs/ass-tags/
-│  │     └─ override.md      #   /docs/ass-tags/override/
+│  │  ├─ index.md
+│  │  ├─ xxx.md
+│  │  └─ xxx/
+│  │     ├─ xxx.md
 │  ├─ site.ts                # 站点常量 + 导航数据
 │  ├─ layouts/               # 页面骨架
 │  ├─ components/            # 侧边栏、目录、翻页
@@ -34,9 +33,9 @@ sgt-aegisub-guides/
 
 ```yaml
 ---
-title: 覆写标签      # 必填，页面标题，也显示在侧边栏
-description: 一句话摘要   # 可选，作为导语和 meta description
-group: 参考         # 侧边栏分组：开始 / 基础 / 规范 / 参考
+title: 标题         # 必填，页面标题，也显示在侧边栏
+description: 简介   # 可选，作为导语和 meta description
+group: 分组         # 侧边栏分组
 order: 3            # 组内排序，数字小的在前
 draft: false        # 可选，true 时不生成页面
 toc: true           # 可选，false 时隐藏右侧目录
@@ -82,10 +81,10 @@ toc: true           # 可选，false 时隐藏右侧目录
 
 右上角的按钮切换明暗，选择会记在 `localStorage`，首次访问跟随系统偏好。
 
-## 新增一页
+## 新增
 
-1. 在 `src/docs/` 下新建 `.md`，要分层就建子目录。
-2. 写 Frontmatter，至少给 `title`、`group`、`order`。
-3. 写正文，存盘即刷新。
+1. 在 `src/docs/` 下新建 Markdown 文件，要分层就建子目录。
+2. 写 Frontmatter，至少要有 `title`、`group`、`order`。
+3. 写正文，保存后如果开着 `pnpm dev` 会自动刷新。
 
 侧边栏、右侧目录、上一篇/下一篇都从文件树推导，没有需要手动登记的菜单文件。
