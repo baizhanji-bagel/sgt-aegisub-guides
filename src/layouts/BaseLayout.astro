@@ -138,13 +138,37 @@ const year = new Date().getFullYear();
         });
       }
 
-      // `> [!TIP]` 提示框
+      // `> [!TIP]` 提示框：图标与配色对齐 GitHub 的 alert
       const ALERT_LABELS: Record<string, string> = {
         NOTE: '说明',
         TIP: '提示',
         IMPORTANT: '重要',
         WARNING: '注意',
         CAUTION: '警告',
+      };
+      const alertIcon = (body: string) =>
+        `<svg class="callout-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">${body}</svg>`;
+      const ALERT_ICONS: Record<string, string> = {
+        // info
+        NOTE: alertIcon(
+          '<circle cx="8" cy="8" r="7.1" fill="currentColor"/><circle cx="8" cy="4.9" r="1.05" fill="var(--callout-bg)"/><rect x="7.05" y="6.9" width="1.9" height="5.2" rx="0.95" fill="var(--callout-bg)"/>',
+        ),
+        // light-bulb
+        TIP: alertIcon(
+          '<path d="M8 1.05c-2.63 0-4.62 1.98-4.62 4.38 0 1.1.5 1.86 1.15 2.62.5.59.95 1.16 1.06 2.05h4.82c.11-.89.56-1.46 1.06-2.05.65-.76 1.15-1.52 1.15-2.62 0-2.4-1.99-4.38-4.62-4.38Z" fill="currentColor"/><rect x="5.85" y="11.55" width="4.3" height="1.35" rx="0.67" fill="currentColor"/><rect x="6.6" y="13.65" width="2.8" height="1.2" rx="0.6" fill="currentColor"/>',
+        ),
+        // report
+        IMPORTANT: alertIcon(
+          '<path d="M1.8 1h12.4c.99 0 1.8.81 1.8 1.8v7.6c0 .99-.81 1.8-1.8 1.8H8.75l-3.5 3.1c-.56.5-1.45.11-1.45-.64V12.2H1.8c-.99 0-1.8-.81-1.8-1.8V2.8C0 1.81.81 1 1.8 1Z" fill="currentColor"/><rect x="7.1" y="3.5" width="1.8" height="4.5" rx="0.9" fill="var(--callout-bg)"/><circle cx="8" cy="10" r="1" fill="var(--callout-bg)"/>',
+        ),
+        // alert
+        WARNING: alertIcon(
+          '<path d="M6.46 1.35a1.75 1.75 0 0 1 3.08 0l6.06 11.32a1.75 1.75 0 0 1-1.54 2.53H1.94a1.75 1.75 0 0 1-1.54-2.53Z" fill="currentColor"/><rect x="7.15" y="4.5" width="1.7" height="4.7" rx="0.85" fill="var(--callout-bg)"/><circle cx="8" cy="11.5" r="1" fill="var(--callout-bg)"/>',
+        ),
+        // stop
+        CAUTION: alertIcon(
+          '<path d="M5.1 1h5.8L15 5.1v5.8L10.9 15H5.1L1 10.9V5.1Z" fill="currentColor"/><path d="M5.8 5.8 10.2 10.2M10.2 5.8 5.8 10.2" stroke="var(--callout-bg)" stroke-width="1.6" stroke-linecap="round"/>',
+        ),
       };
       document.querySelectorAll<HTMLElement>('.prose blockquote').forEach((quote) => {
         const first = quote.firstElementChild;
@@ -162,7 +186,7 @@ const year = new Date().getFullYear();
         callout.className = `callout callout-${type.toLowerCase()}`;
         const title = document.createElement('p');
         title.className = 'callout-title';
-        title.textContent = label;
+        title.innerHTML = `${ALERT_ICONS[type]}<span>${label}</span>`;
         callout.append(title);
         while (quote.firstChild) callout.append(quote.firstChild);
         quote.replaceWith(callout);

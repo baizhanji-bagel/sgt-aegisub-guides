@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
+import { ass, srt } from './src/syntaxes.mjs';
 
 /**
  * 本地装到的 `yaml` 只有 CommonJS 构建（`dist/index.js` 里是 `require`），
@@ -48,6 +49,8 @@ export default defineConfig({
       },
       defaultColor: false,
       wrap: true,
+      // Shiki 没有内置 ASS / SRT，这两个是 src/syntaxes.mjs 里手写的。
+      langs: [ass, srt],
     },
   },
   vite: {

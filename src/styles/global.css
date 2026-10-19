@@ -46,6 +46,8 @@
   --warning-soft: #fdf3e2;
   --danger: #c0392b;
   --danger-soft: #fceced;
+  --important: #8250df;
+  --important-soft: #f7efff;
 
   --shadow-sm: 0 1px 2px rgba(10, 40, 33, 0.06);
   --shadow-md: 0 12px 32px -18px rgba(10, 40, 33, 0.35);
@@ -99,6 +101,8 @@
   --warning-soft: #2a2113;
   --danger: #f2837a;
   --danger-soft: #2b1717;
+  --important: #c297ff;
+  --important-soft: #241a33;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 16px 40px -22px rgba(0, 0, 0, 0.8);
@@ -792,18 +796,18 @@ a:hover {
   text-decoration: none;
 }
 
-/* ---------------- 提示块 ---------------- */
+/* ---------------- 提示块（对齐 GitHub alert 的结构） ---------------- */
 
 .callout {
-  position: relative;
-  margin: 0 0 20px;
-  padding: 14px 18px 14px 46px;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--bg-subtle);
+  --callout-accent: var(--info);
+  --callout-bg: var(--info-soft);
+  margin: 0 0 18px;
+  padding: 12px 12px;
+  border-left: 3px solid var(--callout-accent);
+  border-radius: 6px;
+  background: var(--callout-bg);
   font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.20;
 }
 
 .callout > :last-child {
@@ -811,84 +815,44 @@ a:hover {
 }
 
 .callout-title {
-  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 2px;
   font-size: 14px;
   font-weight: 650;
-  color: var(--accent-700);
+  color: var(--callout-accent);
 }
 
-.callout::before {
-  position: absolute;
-  left: 16px;
-  top: 15px;
-  font-size: 14px;
-  line-height: 1;
-  content: 'ℹ';
-  color: var(--accent);
+.callout-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 
-[data-theme='dark'] .callout-title {
-  color: var(--accent-300);
+.callout-note {
+  --callout-accent: var(--info);
+  --callout-bg: var(--info-soft);
 }
 
 .callout-tip {
-  border-left-color: var(--success);
-  background: var(--success-soft);
-}
-
-.callout-tip .callout-title,
-.callout-tip::before {
-  color: var(--success);
-}
-
-.callout-tip::before {
-  content: '✦';
+  --callout-accent: var(--success);
+  --callout-bg: var(--success-soft);
 }
 
 .callout-important {
-  border-left-color: var(--info);
-  background: var(--info-soft);
-}
-
-.callout-important .callout-title,
-.callout-important::before {
-  color: var(--info);
-}
-
-.callout-important::before {
-  content: '▲';
-  font-size: 11px;
+  --callout-accent: var(--important);
+  --callout-bg: var(--important-soft);
 }
 
 .callout-warning {
-  border-left-color: var(--warning);
-  background: var(--warning-soft);
-}
-
-.callout-warning .callout-title,
-.callout-warning::before {
-  color: var(--warning);
-}
-
-.callout-warning::before {
-  content: '!';
-  font-weight: 700;
-  left: 19px;
+  --callout-accent: var(--warning);
+  --callout-bg: var(--warning-soft);
 }
 
 .callout-caution {
-  border-left-color: var(--danger);
-  background: var(--danger-soft);
-}
-
-.callout-caution .callout-title,
-.callout-caution::before {
-  color: var(--danger);
-}
-
-.callout-caution::before {
-  content: '✕';
-  font-size: 12px;
+  --callout-accent: var(--danger);
+  --callout-bg: var(--danger-soft);
 }
 
 /* ---------------- 右侧目录 ---------------- */
