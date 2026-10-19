@@ -173,14 +173,24 @@ const year = new Date().getFullYear();
       document.querySelectorAll<HTMLElement>('.prose blockquote').forEach((quote) => {
         const first = quote.firstElementChild;
         if (!first || first.tagName !== 'P') return;
-        const match = /^\[!(\w+)\]/.exec((first.textContent ?? '').trimStart());
+
+        // 标记通常和正文在同一段里（`> [!TIP]` 换行后接正文），
+        // 所以只能删掉开头那个文本节点里的标记，不能改 textContent，
+        // 否则段内的 <code>、<a> 等子元素会被一起抹掉。
+        const walker = document.createTreeWalker(first, NodeFilter.SHOW_TEXT);
+        const textNode = walker.nextNode() as Text | null;
+        if (!textNode) return;
+
+        const match = /^\s*\[!(\w+)\]\s*/.exec(textNode.nodeValue ?? '');
         if (!match) return;
         const type = match[1].toUpperCase();
         const label = ALERT_LABELS[type];
         if (!label) return;
 
-        first.textContent = (first.textContent ?? '').replace(/^\[!\w+\]\s*/, '');
-        if (!first.textContent.trim()) first.remove();
+        textNode.nodeValue = (textNode.nodeValue ?? '').slice(match[0].length);
+        if (!textNode.nodeValue) textNode.remove();
+        // 标记单独成段时，这一整段就可以丢掉
+        if (first.childElementCount === 0 && !first.textContent?.trim()) first.remove();
 
         const callout = document.createElement('div');
         callout.className = `callout callout-${type.toLowerCase()}`;

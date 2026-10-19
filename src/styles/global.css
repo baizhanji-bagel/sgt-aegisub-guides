@@ -60,8 +60,8 @@
   --header-h: 60px;
   --sidebar-w: 248px;
   --toc-w: 200px;
-  --content-max: 1600px;
-  --page-max: 1920px;
+  --content-max: 1200px;
+  --page-max: 1880px;
 
   --font-sans: 'Inter', 'MiSans', 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC',
     'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
@@ -337,7 +337,7 @@ a:hover {
   gap: 8px;
   margin: 0 0 4px;
   padding: 6px 10px 6px 12px;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--text);
@@ -603,7 +603,6 @@ a:hover {
   margin-bottom: 0;
 }
 
-/* 行内代码 */
 .prose :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.875em;
@@ -612,11 +611,17 @@ a:hover {
   background: var(--bg-inset);
   border: 1px solid var(--border);
   color: var(--accent-700);
-  word-break: break-word;
+  white-space: nowrap;
 }
 
 [data-theme='dark'] .prose :not(pre) > code {
   color: var(--accent-300);
+}
+
+.prose .callout :not(pre) > code {
+  background: color-mix(in srgb, var(--callout-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--callout-accent) 28%, transparent);
+  color: var(--callout-accent);
 }
 
 .prose kbd {
@@ -815,13 +820,13 @@ a:hover {
 .callout {
   --callout-accent: var(--info);
   --callout-bg: var(--info-soft);
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   padding: 12px 12px;
   border-left: 3px solid var(--callout-accent);
   border-radius: 6px;
   background: var(--callout-bg);
-  font-size: 15px;
-  line-height: 1.20;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .callout > :last-child {
@@ -831,8 +836,9 @@ a:hover {
 .callout-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 0 0 2px;
+  gap: 5px;
+  margin: 0 0 6px;
+  line-height: 0;
   font-size: 14px;
   font-weight: 650;
   color: var(--callout-accent);
