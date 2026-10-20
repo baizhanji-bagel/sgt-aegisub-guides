@@ -33,4 +33,4 @@ flatpak install org.aegisub.Aegisub
 关于如何使用 Flatpak，详见[该页面](https://flathub.org/zh-Hans/setup)。
 
 > [!TIP]
-> 如果使用官方安装包安装 Aegisub，会有提示要安装哪些组件。这里推荐将 DependencyControl 选上，对于后续安装一些脚本会比较方便。 
+> 安装过程中可能会有提示要安装哪些组件。这里推荐将 DependencyControl 选上，对于后续安装一些脚本会比较方便。Flatpak 版也可以使用 `flatpak install org.aegisub.Aegisub.Automations.DependencyControl` 安装。

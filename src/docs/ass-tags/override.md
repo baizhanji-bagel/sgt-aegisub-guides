@@ -50,7 +50,7 @@ order: 2
 >
 > 少数情况下，使用 family name 调用字体且使用 Bold 字重时会无法被 Aegisub 或字体子集化程序识别，此时才需要使用 `\b1`。典型的案例是 `Source Han Sans SC Bold`，调用时需要使用 `\fnSource Han Sans SC\b1`；`Dream Han Sans SC W22` 调用时需要使用 `\fnDream Han Sans SC\b1`。
 >
-> 在使用一些创意字体或手写字体时如果没有其他可用的字重却需要加粗时，可以使用 `\bord` 给字幕添加一个和主体颜色相同的、极细的边框，如 `\bord0.2\c&HBA0D19&\3c&HBA0D19&`。
+> 在使用一些没有其他可用字重的字体却需要加粗时，可以使用 `\bord` 给文本添加一个和主体颜色相同的、极细的边框，如 `\bord0.2\c&HBA0D19&\3c&HBA0D19&`。
 
 ## 下划线
 
