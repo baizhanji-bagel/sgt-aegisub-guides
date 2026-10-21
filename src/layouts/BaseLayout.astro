@@ -73,6 +73,27 @@ const year = new Date().getFullYear();
             </a>
           ))
         }
+        <div class="search" data-search>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4.5 4.5" stroke-linecap="round" />
+            </svg>
+            <input
+              class="search-input"
+              type="search"
+              placeholder="搜索文档"
+              aria-label="搜索文档"
+              autocomplete="off"
+              spellcheck="false"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="search-results"
+            />
+            <kbd class="search-kbd">Ctrl K</kbd>
+          </div>
+          <div class="search-results" id="search-results" role="listbox" hidden></div>
+        </div>
         <a href={SITE.repo} target="_blank" rel="noreferrer">GitHub</a>
         <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式">
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -201,6 +222,180 @@ const year = new Date().getFullYear();
         while (quote.firstChild) callout.append(quote.firstChild);
         quote.replaceWith(callout);
       });
+
+      // 文档搜索：首次聚焦时拉一次全站索引，之后纯前端过滤
+      const searchRoot = document.querySelector<HTMLElement>('[data-search]');
+      if (searchRoot) {
+        type SearchDoc = {
+          title: string;
+          group: string;
+          description: string;
+          href: string;
+          text: string;
+        };
+
+        const field = searchRoot.querySelector<HTMLElement>('.search-field');
+        const input = searchRoot.querySelector<HTMLInputElement>('.search-input');
+        const panel = searchRoot.querySelector<HTMLElement>('.search-results');
+        let docs: SearchDoc[] = [];
+        let loading: Promise<void> | null = null;
+        let matched: SearchDoc[] = [];
+        let selected = -1;
+
+        const loadIndex = () => {
+          loading ??= fetch('/search-index.json')
+            .then((response) => (response.ok ? response.json() : []))
+            .then((data: SearchDoc[]) => {
+              docs = Array.isArray(data) ? data : [];
+            })
+            .catch(() => {
+              docs = [];
+            });
+          return loading;
+        };
+
+        const snippet = (text: string, terms: string[]) => {
+          const lower = text.toLowerCase();
+          let at = -1;
+          for (const term of terms) {
+            const index = lower.indexOf(term);
+            if (index !== -1 && (at === -1 || index < at)) at = index;
+          }
+          if (at === -1) return '';
+          const start = Math.max(0, at - 28);
+          const end = Math.min(text.length, start + 96);
+          return `${start > 0 ? '…' : ''}${text.slice(start, end)}${end < text.length ? '…' : ''}`;
+        };
+
+        const close = () => {
+          panel.hidden = true;
+          input.setAttribute('aria-expanded', 'false');
+          selected = -1;
+        };
+
+        const render = () => {
+          panel.replaceChildren();
+          selected = -1;
+          const raw = input.value.trim();
+          if (!raw) {
+            close();
+            return;
+          }
+
+          const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+          matched = docs
+            .map((doc) => {
+              const title = doc.title.toLowerCase();
+              const group = doc.group.toLowerCase();
+              const body = doc.text.toLowerCase();
+              const haystack = `${title} ${group} ${doc.description.toLowerCase()} ${body}`;
+              if (!terms.every((term) => haystack.includes(term))) return null;
+              let score = 0;
+              for (const term of terms) {
+                if (title.includes(term)) score += 10;
+                if (group.includes(term)) score += 3;
+                if (body.includes(term)) score += 1;
+              }
+              return { doc, score };
+            })
+            .filter((row): row is { doc: SearchDoc; score: number } => row !== null)
+            .sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title, 'zh-CN'))
+            .slice(0, 12)
+            .map((row) => row.doc);
+
+          panel.hidden = false;
+          input.setAttribute('aria-expanded', 'true');
+
+          if (matched.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'search-empty';
+            empty.textContent = '没有找到相关内容';
+            panel.append(empty);
+            return;
+          }
+
+          matched.forEach((doc, index) => {
+            const item = document.createElement('a');
+            item.className = 'search-item';
+            item.href = doc.href;
+            item.id = `search-result-${index}`;
+            item.setAttribute('role', 'option');
+
+            const head = document.createElement('span');
+            head.className = 'search-item-head';
+
+            const title = document.createElement('span');
+            title.className = 'search-item-title';
+            title.textContent = doc.title;
+
+            const group = document.createElement('span');
+            group.className = 'search-item-meta';
+            group.textContent = doc.group;
+
+            head.append(title, group);
+            item.append(head);
+
+            const text = snippet(doc.text, terms) || doc.description;
+            if (text) {
+              const snippetEl = document.createElement('span');
+              snippetEl.className = 'search-item-snippet';
+              snippetEl.textContent = text;
+              item.append(snippetEl);
+            }
+
+            panel.append(item);
+          });
+        };
+
+        const move = (delta: number) => {
+          const items = Array.from(panel.querySelectorAll<HTMLElement>('.search-item'));
+          if (items.length === 0) return;
+          selected = (selected + delta + items.length) % items.length;
+          items.forEach((item, index) => {
+            item.setAttribute('aria-selected', String(index === selected));
+            if (index === selected) item.scrollIntoView({ block: 'nearest' });
+          });
+        };
+
+        field?.addEventListener('click', () => input.focus());
+        input.addEventListener('focus', () => {
+          void loadIndex();
+        });
+        input.addEventListener('input', () => {
+          void loadIndex().then(render);
+        });
+        input.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            move(1);
+          } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            move(-1);
+          } else if (event.key === 'Enter') {
+            const items = panel.querySelectorAll<HTMLAnchorElement>('.search-item');
+            const target = selected >= 0 ? items[selected] : items[0];
+            if (target) {
+              event.preventDefault();
+              window.location.href = target.href;
+            }
+          } else if (event.key === 'Escape') {
+            close();
+            input.blur();
+          }
+        });
+
+        document.addEventListener('click', (event) => {
+          if (!searchRoot.contains(event.target as Node)) close();
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            input.focus();
+            input.select();
+          }
+        });
+      }
 
       // 侧边栏分组折叠：记住上次的收起状态，当前页所在分组始终展开
       const sidebarGroups = Array.from(document.querySelectorAll<HTMLDetailsElement>('.sidebar-group'));
