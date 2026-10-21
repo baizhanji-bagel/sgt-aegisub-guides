@@ -54,6 +54,8 @@ CHAPTER04NAME=Ending
 
 ## 章节文件命名
 
+此项为非强制要求。
+
 参考字幕文件名，章节文件命名为 `[Studio GreenTea] <title> [<ep>][Chapter].txt`，如：
 
 ```
