@@ -26,7 +26,7 @@ Aegisub 官方最新的版本是 3.5.1，发布于 2026-10-17。同时社区中�
 
 虽然名义上 Aegisub 是跨平台的，但很多情况下并不提供 Linux 平台的安装包。如果你需要在 Linux 发行版上使用 Aegisub，我推荐使用 Flatpak 安装官方最新版：
 
-``` sh
+```sh
 flatpak install org.aegisub.Aegisub
 ```
 

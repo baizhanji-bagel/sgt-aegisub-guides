@@ -31,13 +31,13 @@ order: 1
 
 - 放完片尾曲/制作人员表之后的内容
 
-**Next-Episode**（下集预告）：
+**Next Episode**（下集预告）：
 
 - 下集预告的内容
 
 ## 章节格式
 
-``` ini
+```ini
 CHAPTER01=00:00:00.000
 CHAPTER01NAME=Avant
 CHAPTER02=00:00:00.000
