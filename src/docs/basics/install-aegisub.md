@@ -27,10 +27,10 @@ Aegisub 官方最新的版本是 3.5.1，发布于 2026-10-17。同时社区中�
 虽然名义上 Aegisub 是跨平台的，但很多情况下并不提供 Linux 平台的安装包。如果你需要在 Linux 发行版上使用 Aegisub，我推荐使用 Flatpak 安装官方最新版：
 
 ```sh
-flatpak install org.aegisub.Aegisub
+flatpak install flathub org.aegisub.Aegisub
 ```
 
 关于如何使用 Flatpak，详见[该页面](https://flathub.org/zh-Hans/setup)。
 
 > [!TIP]
-> 安装过程中可能会有提示要安装哪些组件。这里推荐将 DependencyControl 选上，对于后续安装一些脚本会比较方便。Flatpak 版也可以使用 `flatpak install org.aegisub.Aegisub.Automations.DependencyControl` 安装。
+> 安装过程中可能会有提示要安装哪些组件。这里推荐将 DependencyControl 选上，对于后续安装一些脚本会比较方便。Flatpak 版也可以使用 `flatpak install flathub org.aegisub.Aegisub.Automations.DependencyControl` 安装。
