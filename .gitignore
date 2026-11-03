@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# 文件权限诊断产生的备份（DSH 沙箱修复时用，不是项目内容）
+.acl-recovery/
+
 # dependencies
 node_modules/
 

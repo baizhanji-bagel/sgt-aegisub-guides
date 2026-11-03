@@ -58,7 +58,11 @@ export default defineConfig({
   },
   vite: {
     resolve: {
-      alias: yamlEsm ? { yaml: yamlEsm } : {},
+      alias: {
+        ...(yamlEsm ? { yaml: yamlEsm } : {}),
+        // picomatch 4.x 同样是纯 CJS，见 src/picomatch-esm.mjs
+        picomatch: fileURLToPath(new URL('./src/picomatch-esm.mjs', import.meta.url)),
+      },
     },
   },
 });
