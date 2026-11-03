@@ -20,8 +20,8 @@ order: 1
 **Story**（正片）：
 
 - 也可分为 **A Part**（前半段剧情）和 **B Part**（后半段剧情）
-- - **A Part** 和 **B Part** 间通常会插入 **Eye-catch**（过场动画）
-- - 有时可能会用到 **Part A**、**Part B**、**Part C**
+  - **A Part** 和 **B Part** 间通常会插入 **Eye-catch**（过场动画）
+  - 有时可能会用到 **C Part**
 
 **Ending**（片尾曲）：
 
@@ -40,12 +40,14 @@ order: 1
 ```ini
 CHAPTER01=00:00:00.000
 CHAPTER01NAME=Avant
-CHAPTER02=00:00:00.000
+CHAPTER02=00:00:27.027
 CHAPTER02NAME=Opening
-CHAPTER03=00:00:00.000
+CHAPTER03=00:01:57.034
 CHAPTER03NAME=Story
-CHAPTER04=00:00:00.000
+CHAPTER04=00:22:05.533
 CHAPTER04NAME=Ending
+CHAPTER05=00:23:35.039
+CHAPTER05NAME=Next Episode
 ```
 
 00:00:00.000 中的单位分别为 `时:分:秒.毫秒`。

@@ -43,7 +43,7 @@ ASS 字幕文件中的 `[Script Info]` 一栏为脚本信息，**务必**按照�
 - `ScriptType`：v4.00+。
 - `WrapStyle`：换行方式改为 2（默认为 0）。
 - `ScaledBorderAndShadow`：yes。
-- `YCbCr Matrix`: 绝大多数情况下为 `TV.709`，否则视片源而定（如 HDR 片源可能需要用 `None`）。
+- `YCbCr Matrix`：绝大多数情况下为 `TV.709`，否则视片源而定（如 HDR 片源可能需要用 `None`）。
 - `PlayResX`/`PlayResY`：设置为和片源一致，大多数情况下分别为 1920 和 1080（对应 1080P 的片源）。
 - `LayoutResX`/`LayoutResY`[^2]：通常情况下设置为和 `PlayResX`/`PlayResY` 一致。
 

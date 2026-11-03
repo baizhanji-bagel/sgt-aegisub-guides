@@ -15,8 +15,7 @@ export const SITE = {
   accent: '#00A381',
 } as const;
 
-/** 侧边栏分组顺序，未列出的分组排在最后。 */
-export const GROUP_ORDER = ['开始', '基础', '规范', '参考'] as const;
+export const GROUP_ORDER = ['开始', '基础', '规范', 'ASS 标签'] as const;
 
 /* =========================================================
    文档与导航
