@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../site';
+
 interface Props {
   /** 显示在品牌名后面的版本号胶囊 */
   version?: string;
@@ -7,7 +9,7 @@ interface Props {
 const { version } = Astro.props;
 ---
 
-<a class="brand" href="/">
+<a class="brand" href={withBase('/')}>
   <span class="brand-mark" aria-hidden="true"></span>
   <span class="brand-name">Aegisub 指南</span>
   {version && <span class="brand-version">{version}</span>}

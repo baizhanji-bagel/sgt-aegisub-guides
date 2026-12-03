@@ -29,6 +29,9 @@ const yamlEsm = resolveYamlEsm();
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://baizhanji-bagel.github.io',
+  base: '/sgt-aegisub-guides',
+  output: 'static',
   markdown: {
     // Sätteri 是 Astro 7 默认的 Markdown 处理器，这里只改脚注的文案。
     processor: satteri({

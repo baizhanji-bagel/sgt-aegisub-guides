@@ -18,6 +18,28 @@ export const SITE = {
 export const GROUP_ORDER = ['开始', '基础', '规范', 'ASS 标签'] as const;
 
 /* =========================================================
+   部署路径（astro.config.mjs 的 base）
+   ========================================================= */
+
+/**
+ * 构建时注入的 base，形如 `/sgt-aegisub-guides/`，根目录部署时是 `/`。
+ * 这里去掉尾斜杠，方便直接拼接：`/sgt-aegisub-guides` 或 `''`。
+ */
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+/** 给站内绝对路径补上 base 前缀；外链、锚点、相对路径原样返回。 */
+export function withBase(path: string): string {
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
+  return `${BASE}${path}`;
+}
+
+/** 去掉 pathname 里的 base 前缀，用来做站内导航高亮比较。 */
+export function stripBase(pathname: string): string {
+  if (!BASE) return pathname;
+  return pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
+}
+
+/* =========================================================
    文档与导航
    ========================================================= */
 
@@ -43,7 +65,7 @@ export function entrySlug(id: string): string {
 /** content collection 的 id → 站点路径。 */
 export function entryHref(id: string): string {
   const slug = entrySlug(id);
-  return slug ? `/docs/${slug}/` : '/docs/';
+  return withBase(slug ? `/docs/${slug}/` : '/docs/');
 }
 
 function groupRank(name: string): number {

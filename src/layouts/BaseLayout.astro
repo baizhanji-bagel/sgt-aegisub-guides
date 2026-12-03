@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Brand from '../components/Brand.astro';
-import { SITE } from '../site';
+import { SITE, withBase, stripBase } from '../site';
 
 interface Props {
   title: string;
@@ -13,10 +13,10 @@ interface Props {
 const { title, description = SITE.description, navToggle = false } = Astro.props;
 
 const pageTitle = title === SITE.title ? title : `${title} | ${SITE.shortTitle}`;
-const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const path = stripBase(Astro.url.pathname).replace(/\/+$/, '') || '/';
 
 const links = [
-  { href: '/docs/', label: '指南', match: (p: string) => p.startsWith('/docs') },
+  { href: withBase('/docs/'), label: '指南', match: (p: string) => p.startsWith('/docs') },
 ];
 
 const year = new Date().getFullYear();
@@ -31,7 +31,7 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <meta name="theme-color" content={SITE.accent} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -242,8 +242,11 @@ const year = new Date().getFullYear();
         let matched: SearchDoc[] = [];
         let selected = -1;
 
+        // BASE_URL 在客户端替换里不带尾斜杠，统一规整一下再拼
+        const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
         const loadIndex = () => {
-          loading ??= fetch('/search-index.json')
+          loading ??= fetch(`${base}/search-index.json`)
             .then((response) => (response.ok ? response.json() : []))
             .then((data: SearchDoc[]) => {
               docs = Array.isArray(data) ? data : [];

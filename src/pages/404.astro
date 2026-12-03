@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../site';
+import { SITE, withBase } from '../site';
 ---
 
 <BaseLayout title="页面不存在" description={SITE.description}>
@@ -12,8 +12,8 @@ import { SITE } from '../site';
         教程里有些章节仍在施工中。回到目录看看已经写好的部分吧。
       </p>
       <div class="hero-actions" style="justify-content: center;">
-        <a class="button button-primary" href="/docs/">回到指南</a>
-        <a class="button button-ghost" href="/">站点首页</a>
+        <a class="button button-primary" href={withBase('/docs/')}>回到指南</a>
+        <a class="button button-ghost" href={withBase('/')}>站点首页</a>
       </div>
     </div>
   </div>
