@@ -65,7 +65,7 @@
 
   --font-sans: 'Inter', 'MiSans', 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC',
     'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
-  --font-mono: 'Maple Mono NF', 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas,
+  --font-mono: 'Maple Mono NF CN', 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas,
     'Courier New', monospace;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -207,10 +207,9 @@ a:hover {
   width: 30px;
   height: 30px;
   flex: none;
-  /* 单色 logo 用遮罩着色，跟着主题色走 */
   background-color: var(--accent);
-  -webkit-mask: url('/logo.svg') center / contain no-repeat;
-  mask: url('/logo.svg') center / contain no-repeat;
+  -webkit-mask: var(--logo-url) center / contain no-repeat;
+  mask: var(--logo-url) center / contain no-repeat;
 }
 
 .brand-name {
