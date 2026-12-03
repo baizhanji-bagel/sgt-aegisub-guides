@@ -24,7 +24,9 @@ Aegisub 官方最新的版本是 3.5.1，发布于 2026-10-17。同时社区中�
 
 [^2]: 在 Aegisub 3.4.0 至 3.5.0 期间 arch1t3cht 一边维护自己的 fork 一边向 TypesettingTools 主仓库合并自己 fork 的功能，这期间我使用过 Migration01 和 Migration03（Migration02 因为有剪贴板 bug 对我来说无法正常使用），基本都是可以满足日常使用的。之后的迁移版由于我个人没有测试过，所以请自行决定是否要使用。
 
-虽然名义上 Aegisub 是跨平台的，但很多情况下并不提供 Linux 平台的安装包。如果你需要在 Linux 发行版上使用 Aegisub，我推荐使用 Flatpak 安装官方最新版：
+虽然名义上 Aegisub 是跨平台的，但很多情况下并不提供 Linux 平台的安装包，而一些发行版的官方仓库提供的 Aegisub 版本可能不够新[^3]。如果你需要在 Linux 发行版上使用 Aegisub，除了使用各发行版自带的包管理器安装 Aegisub 外，也可以使用 Flatpak 安装：
+
+[^3]: 据我个人查询所知，Arch Linux、Fedora 和 NixOS 等官方仓库中的 Aegisub 都已足够新（3.5.0 及以上），如果没有特殊需求可以直接用；但像 Debian 这样的发行版仓库里的包版本太旧，则相对更建议使用 Flatpak 安装。
 
 ```sh
 flatpak install flathub org.aegisub.Aegisub
